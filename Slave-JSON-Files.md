@@ -45,6 +45,9 @@ The __GPIO__ output contains a list of two element lists which denote a GPIO and
 The __PWM__ output contains a list of three element lists which denote a GPIO that is to be used for as PWM signal. The first element in the list is the GPIO output number in BCM notation. The second element is the frequency of the PWM signal, and the third elements is the duty cycle. eg. [14, 55, 10] sets pin 14 to a frequency of 55 Hz with a 10% duty cycle. The PWM signals are initiated at startup with an initial duty cycle of 0 Hz.
 
 ## Sensors
-
+The sensors JSON file is used to initiate threads for sensor readings. Different threads should be used for different sampling rates and data which comes from the same sensor and should be concurrent should occur in the same thread. All readings are sent to the master with the corresponding sensor name. The sensor data is also stored in a local global storage for possible use in post-processing. The master must be aware of the sensor names being sent to it, meaning they should exist is the master's input state logic JSON file.
+***
+_Ex 1. A thread is created for a sensor reading on the I2C bus._
+***
 
 ## Buttons
