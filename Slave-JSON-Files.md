@@ -158,8 +158,9 @@ Initialization data is denoted by the `"init"` key in the first element of the t
 When multiple sensor readings are put into one the thread the order in which they are written in the JSON file is the order in which they will be read from the bus. Eg. in the example above `"PI_1_Accelerometer_X"` will occur before `"PI_1_Accelerometer_y"`.
 
 ## Buttons
-The buttons JSON file contains the GPIOs which will be used as digital switches.
-
+The buttons JSON file contains the GPIOs which will be used as digital switches. GPIO numbers are in BCM notation.
+***
+_Ex 1. A digital input is initiated at GPIO 7 with a the internal pull up resistor activated.
 ```json
 {
 	"Emergency_Override" : {
@@ -168,3 +169,4 @@ The buttons JSON file contains the GPIOs which will be used as digital switches.
 	}
 }
 ```
+`"PUD"` can be either `"PUD_UP"` or `"PUD_DOWN"`.
