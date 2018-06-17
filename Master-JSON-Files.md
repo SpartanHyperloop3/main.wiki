@@ -51,7 +51,7 @@ _Ex 2. state transition with an AND condition for two state variables_
 
 An OR condition can be created by adding another dictionary to the list.
 ***
-_Ex 3. state transition with an __OR__ condition for two state variables_
+_Ex 3. state transition with an OR condition for two state variables_
 ***
 ```json
 {
