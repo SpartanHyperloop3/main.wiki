@@ -51,7 +51,7 @@ _Ex 2. state transition with an AND condition for two state variables_
 
 An OR condition can be created by adding another dictionary to the list.
 ***
-_Ex 2. state transition with an OR condition for two state variables_
+_Ex 3. state transition with an OR condition for two state variables_
 ***
 ```json
 {
@@ -73,6 +73,50 @@ _Ex 2. state transition with an OR condition for two state variables_
 ```
 Any amount of objects can be added for both AND and OR cases.
 
+***
+_Ex 4. Adding additional state transitions_
+***
+```json
+{
+
+	"all" : [ 
+		[ 13, 
+			[ 
+				{
+					"battery_A_current" : 1,
+				},
+				{
+					"battery_A_temp" : 1
+				}
+                        ]
+                ],
+		[ 54, 
+			[
+                                {
+                                        "manual_mode_activated" : 1
+			        }
+                        ] 
+		]
+        ]
+}
+```
+Additional possible state transitions are added within the first list.
+
+***
+_Ex 5. Current state transitions_
+***
+```json
+	"3" : [
+		[ 16, 
+			[
+				{
+					"manual_enter_state_16_ready_2" : 1
+				}
+			]
+		]
+	],
+```
+Current state transitions have the same form as noted above, but are evaluated after the "all" possibilities. The key, `"3"` in the example, is the current state of the state machine. Only possibilities that correspond to the current state are evaluated.
 ## Input Logic
 
 ```json
