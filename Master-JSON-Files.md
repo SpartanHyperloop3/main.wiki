@@ -163,7 +163,9 @@ The `"params"` key should contain a list of values depending on the type of logi
 |range| a `[]` contain the lower and upper bounds; eg. `[0.0,1.0]`|
 |boolean| null|
  
-
+***
+_Ex 2. A state variable with a incoming data evaluated by range logic_
+***
 ```json
     "battery_A_current": [
         0,
@@ -183,3 +185,34 @@ The `"params"` key should contain a list of values depending on the type of logi
     ]
 }
 ```
+***
+_Ex 3. Multiple sensor values combined into one state variable_
+***
+```json
+    "battery_A_current": [
+        0,
+        {
+            "raw_data_names": {
+                "PI_1_U1_CH1": {
+                    "digital": 0,
+                    "params": [
+                        0.0,
+                        1.0
+                    ],
+                    "raw_data_units": "volts"
+                },
+                "PI_1_U1_CH2": {
+                    "digital": 0,
+                    "params": [
+                        0.0,
+                        1.0
+                    ],
+                    "raw_data_units": "volts"
+                }
+            },
+            "typeOfLogic": "range"
+        }
+    ]
+}
+```
+When multiple sensors are evaluated for one state variable __OR__ logic is used, meaning only one needs to be evaluated true for the state variable to be true.
