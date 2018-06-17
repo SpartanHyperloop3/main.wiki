@@ -49,5 +49,28 @@ The sensors JSON file is used to initiate threads for sensor readings. Different
 ***
 _Ex 1. A thread is created for a sensor reading on the I2C bus._
 ***
-
+```json
+{ 
+	"thread1" : [	
+		{
+			"bus" : "i2c",
+			"sample_rate" : 0.01
+		},
+		{
+			"PI_1_U1_CH1" : {
+				"location" : 105, 
+				"write" : [],
+				"read" : [16],
+				"data_length" : "block",
+				"data_type" : "pos",
+				"operations" : "R",
+				"data_processing_callback" : {
+					"function" : "ADCtoVolts12Bit",
+					"args" : []
+				}
+			}
+		}
+	]
+}
+```
 ## Buttons
