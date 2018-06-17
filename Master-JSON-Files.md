@@ -2,7 +2,109 @@ Info on the Master JSON initialization files
 
 ## State Data
 
+The state data JSON file relates combinations of state variables to next state transitions. The initial keys are the current state with exception of the "all" key, which takes precedence over current state logic, and exists to simplify the JSON file by allowing logic that would otherwise have to repeatedly listed under each key to be written only once.
+***
+_Ex 1. "all" state logic with one state transition by one state variable._
+***
+```json
+{
 
+	"all" : [ 
+		[ 13, 
+			[ 
+				{
+					"battery_A_current" : 1
+				}
+                        ]
+                ]
+        ]
+}
+```
+Here, `"all"` signifies that these state variables and their corresponding transitions should be checked for all current states.
 
+The __first__ list after all holds lists of state transitions and their corresponding logic.
+
+The __second__ list has to values, first the number of the state to transition to if the logic is found true (`[ 13,` in the example above is the state to transition to if battery_A_current is found to be true)
+
+The __third__ list contains dictionaries of state variables and the conditions for them to be considered true (either 1 or 0). In the example above only one state variable is listed in the dictionary, but it is also possible to add more state variables.
+
+Adding more state variables to the dictionary signifies an AND condition, where each of the variables must be found to be true together for the state transition to take place.
+***
+_Ex 2. state transition with an AND condition for two state variables_
+***
+```json
+{
+
+	"all" : [ 
+		[ 13, 
+			[ 
+				{
+					"battery_A_current" : 1,
+                                        "battery_A_temp" : 1
+				}
+                        ]
+                ]
+        ]
+}
+
+```
+
+An OR condition can be created by adding another dictionary to the list.
+***
+_Ex 2. state transition with an OR condition for two state variables_
+***
+```json
+{
+
+	"all" : [ 
+		[ 13, 
+			[ 
+				{
+					"battery_A_current" : 1,
+				},
+				{
+					"battery_A_temp" : 1
+				}
+                        ]
+                ]
+        ]
+}
+
+```
+Any amount of objects can be added for both AND and OR cases.
 
 ## Input Logic
+
+```json
+{
+    "Emergency_Override": [
+        0,
+        {
+            "raw_data_names": {
+                "Emergency_Override": {
+                    "digital": 1,
+                    "params": null,
+                    "raw_data_units": "bool"
+                }
+            },
+            "typeOfLogic": "boolean_XOR"
+        }
+    ],
+    "battery_A_current": [
+        0,
+        {
+            "raw_data_names": {
+                "PI_1_U1_CH1": {
+                    "digital": 0,
+                    "params": [
+                        0.0,
+                        1.0
+                    ],
+                    "raw_data_units": "volts"
+                }
+            },
+            "typeOfLogic": "range"
+        }
+    ]
+}
+```
