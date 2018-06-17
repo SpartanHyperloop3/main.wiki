@@ -161,7 +161,7 @@ When multiple sensor readings are put into one the thread the order in which the
 ## Buttons
 The buttons JSON file contains the GPIOs which will be used as digital switches. GPIO numbers are in BCM notation.
 ***
-_Ex 1. A digital input is initiated at GPIO 7 with a the internal pull up resistor activated._
+_Ex 1. A digital input is initiated at GPIO 7 with the internal pull up resistor activated._
 ***
 ```json
 {
