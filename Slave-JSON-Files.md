@@ -74,6 +74,7 @@ _Ex 1. A thread is created for a sensor reading on the I2C bus. This thread cont
 }
 ```
 The first key is the name of the thread, this information can be arbitrary and is mainly used for debugging. The thread name contains a list with two elements. The first element contains a dictionary with information on the bus from which the data is retrieved, the sampling rate, and initialization data to be sent before entering an indefinite loop. At this time only the I2C bus is supported. The second element contains a dictionary with keys corresponding to the sensor name to be sent to the master. Each key contains a dictionary with information necessary for communicating with the sensor. The keys and their function are as follows:
+
 |Key|Function|
 |---|---|
 |location| contains the address of the sensor in decimal|
