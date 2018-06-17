@@ -47,7 +47,7 @@ The __PWM__ output contains a list of three element lists which denote a GPIO th
 ## Sensors
 The sensors JSON file is used to initiate threads for sensor readings. Different threads should be used for different sampling rates and data which comes from the same sensor and should be concurrent should occur in the same thread. All readings are sent to the master with the corresponding sensor name. The sensor data is also stored in a local global storage for possible use in post-processing. The master must be aware of the sensor names being sent to it, meaning they should exist is the master's input state logic JSON file.
 ***
-_Ex 1. A thread is created for a sensor reading on the I2C bus._
+_Ex 1. A thread is created for a sensor reading on the I2C bus. This thread contains no initialization data._
 ***
 ```json
 { 
@@ -73,4 +73,15 @@ _Ex 1. A thread is created for a sensor reading on the I2C bus._
 	]
 }
 ```
+The first key is the name of the thread, this information can be arbitrary and is mainly used for debugging. The thread name contains a list with two elements. The first element contains a dictionary with information on the bus from which the data is retrieved, the sampling rate, and initialization data to be sent before entering an indefinite loop. At this time only the I2C bus is supported. The second element contains a dictionary with keys corresponding to the sensor name to be sent to the master. Each key contains a dictionary with information necessary for communicating with the sensor. The keys and their function are as follows:
+|Key|Function|
+|---|---|
+|location| contains the address of the sensor in decimal|
+|write| contains a list of bytes in decimal to send to the sensor, occurs before a read operation in RW|
+|read| contains a register in decimal to read from, should be enclosed in brackets|
+|data_length| __byte__ will read a byte, __word__ will read two bytes, __block__ will read 32 bytes as a list of bytes|
+|operations| the type of operation can be: __R__ to read from the sensor, __W__ to write to the sensor, __RW__ to first write and then read from the sensor|
+|data_processing_callback| A function to be called and passed the reading for data conversion or post processing. The function should return the processed data so it can be sent to the master after the function is complete. The `"function"` key should be the function name in code, and the `"args"` key should be any additional arguments needed to be passed to the function. In code the reading should always be the first argument in the functions definition.|
+
+
 ## Buttons
