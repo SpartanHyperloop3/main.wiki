@@ -28,7 +28,7 @@ The __second__ list has to values, first the number of the state to transition t
 
 The __third__ list contains dictionaries of state variables and the conditions for them to be considered true (either 1 or 0). In the example above only one state variable is listed in the dictionary, but it is also possible to add more state variables.
 
-Adding more state variables to the dictionary signifies an AND condition, where each of the variables must be found to be true together for the state transition to take place.
+Adding more state variables to the dictionary signifies an __AND__ condition, where each of the variables must be found to be true together for the state transition to take place.
 ***
 _Ex 2. state transition with an AND condition for two state variables_
 ***
@@ -51,7 +51,7 @@ _Ex 2. state transition with an AND condition for two state variables_
 
 An OR condition can be created by adding another dictionary to the list.
 ***
-_Ex 3. state transition with an OR condition for two state variables_
+_Ex 3. state transition with an __OR__ condition for two state variables_
 ***
 ```json
 {
@@ -71,7 +71,7 @@ _Ex 3. state transition with an OR condition for two state variables_
 }
 
 ```
-Any amount of objects can be added for both AND and OR cases.
+Any amount of objects can be added for both __AND__ and __OR__ cases.
 
 ***
 _Ex 4. Adding additional state transitions_
@@ -116,7 +116,7 @@ _Ex 5. Current state transitions_
 		]
 	],
 ```
-Current state transitions have the same form as noted above, but are evaluated after the "all" possibilities. The key, `"3"` in the example, is the current state of the state machine. Only possibilities that correspond to the current state are evaluated.
+Current state transitions have the same form as noted above, but are evaluated after the "all" possibilities. The key, `"3"` in the example, is the current state of the state machine, and `[ 16,` is the next possible state when `manual_enter_state_16_read_2` is found true. Only possibilities that correspond to the current state are evaluated.
 ## Input Logic
 
 ```json
