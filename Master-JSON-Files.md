@@ -148,6 +148,13 @@ The dictionary should contains two keys: `"raw_data_names"` and `"typeOfLogic"`.
 |boolean| Performs no operation and takes the incoming Boolean value as-is|
 |range| evaluates if the incoming value is out side of a specified range|
 
+raw_data_names contains a dictionary of sensor names held in the global data storage. All sensor names listed here will be parsed and automatically added to the global data storage. Each sensor name contains a dictionary of metadata that is used to identify the type of data that is being received. The following table relates valid keys within the sensor name dictionary to their corresponding function:
+|Key|Function|
+|---|---|
+|digital| 1 for digital source 0 for analog, optional metadata|
+|params| Used by the logical evaluation functions such as range|
+|raw_data_units| Identifies the units of the data|
+
 
 ```json
     "battery_A_current": [
