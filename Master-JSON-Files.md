@@ -156,6 +156,13 @@ raw_data_names contains a dictionary of sensor names held in the global data sto
 |params| Used by the logical evaluation functions such as range|
 |raw_data_units| Identifies the units of the data|
 
+The `"params"` key should contain a list of values depending on the type of logic denoted, or `null` for incoming values that are already Boolean values.
+
+|params|typeOfLogic|
+|---|---|
+|range| a `[]` contain the lower and upper bounds; eg. `[0.0,1.0]`|
+|boolean| null|
+ 
 
 ```json
     "battery_A_current": [
