@@ -88,6 +88,7 @@ The first key is the name of the thread, this information can be arbitrary and i
 _Ex 2. A thread is created for multiple concurrent readings on the I2C bus and contains initialization data._
 ***
 ```json
+{
 	"thread6" : [
 		{
 			"bus" : "i2c",
