@@ -118,8 +118,10 @@ _Ex 5. Current state transitions_
 ```
 Current state transitions have the same form as noted above, but are evaluated after the "all" possibilities. The key, `"3"` in the example, is the current state of the state machine, and `[ 16,` is the next possible state when `manual_enter_state_16_read_2` is found true. Only possibilities that correspond to the current state are evaluated.
 ## Input Logic
-The input logic JSON file associates incoming sensor data to a logical evaluation. The logical evaluation sets a Boolean value to a corresponding state variable, which is used in the state data JSON file. This allows sensor data to individually or be combined to characterize the current state of a system, which is denoted by the state variable.
-
+The input logic JSON file associates incoming sensor data to a logical evaluation. The logical evaluation sets a Boolean value to a corresponding state variable, which is used in the state data JSON file. This allows sensor data to individually, or be combined, to characterize the current state of a system, which is denoted by the state variable.
+***
+_Ex 1. A state variable is assigned an incoming Boolean value_
+***
 ```json
 {
     "Emergency_Override": [
@@ -136,6 +138,17 @@ The input logic JSON file associates incoming sensor data to a logical evaluatio
         }
     ]
 ```
+The initial keys in the JSON file signify state variables. The value for the state variable contains a list with the first element being the state that variable is initialized to. The second element contains a dictionary with information on the sensor input and type of logical evaluation.
+
+The dictionary should contains two keys: `"raw_data_names"` and `"typeOfLogic"`. The type of logic that can be associated to a state variable is as follows:
+
+| typeOfLogic | Explanation |
+| --- | --- |
+|boolean_XOR| Performs a XOR operation on an incoming Boolean value|
+|boolean| Performs no operation and takes the incoming Boolean value as-is|
+|range| evaluates if the incoming value is out side of a specified range|
+
+
 ```json
     "battery_A_current": [
         0,
