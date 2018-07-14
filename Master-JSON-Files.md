@@ -130,10 +130,11 @@ _Ex 1. A state variable is assigned an incoming Boolean value_
                 "Emergency_Override": {
                     "digital": 1,
                     "params": null,
-                    "raw_data_units": "bool"
+                    "raw_data_units": "bool",
+                    "typeOfLogic": "boolean"
                 }
             },
-            "typeOfLogic": "boolean_XOR"
+
         }
     ]
 ```
@@ -143,7 +144,7 @@ The dictionary should contains two keys: `"raw_data_names"` and `"typeOfLogic"`.
 
 | typeOfLogic | Explanation |
 | --- | --- |
-|boolean_XOR| Performs a XOR operation on an incoming Boolean value|
+|time_diff| Performs a timing check by evaluating the amount of time passed in the current state|
 |boolean| Performs no operation and takes the incoming Boolean value as-is|
 |range| evaluates if the incoming value is out side of a specified range|
 
@@ -161,6 +162,7 @@ The `"params"` key should contain a list of values depending on the type of logi
 |---|---|
 |range| a `[]` contain the lower and upper bounds; eg. `[0.0,1.0]`|
 |boolean| null|
+|time_diff| a `[]` should contain the name of the variable in which the start time is store. All start times are store in memory in the form `state_[state number]_start_time`, and a max time in seconds. Eg. ["state_1_start_time", 120] sets a maximum time of two minutes for state 1 |
  
 ***
 _Ex 2. A state variable with a incoming data evaluated by range logic_
@@ -176,10 +178,11 @@ _Ex 2. A state variable with a incoming data evaluated by range logic_
                         0.0,
                         1.0
                     ],
-                    "raw_data_units": "volts"
+                    "raw_data_units": "volts",
+                    "typeOfLogic": "range"
                 }
             },
-            "typeOfLogic": "range"
+
         }
     ]
 }
@@ -206,10 +209,11 @@ _Ex 3. Multiple sensor values combined into one state variable_
                         0.0,
                         1.0
                     ],
-                    "raw_data_units": "volts"
+                    "raw_data_units": "volts",
+                    "typeOfLogic": "range"
                 }
             },
-            "typeOfLogic": "range"
+
         }
     ]
 }
