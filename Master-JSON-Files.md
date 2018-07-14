@@ -201,7 +201,8 @@ _Ex 3. Multiple sensor values combined into one state variable_
                         0.0,
                         1.0
                     ],
-                    "raw_data_units": "volts"
+                    "raw_data_units": "volts",
+                    "typeOfLogic": "range"
                 },
                 "PI_1_U1_CH2": {
                     "digital": 0,
